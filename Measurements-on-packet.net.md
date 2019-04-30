@@ -1,6 +1,6 @@
 # Test Setup
 
-We setup a 4 node cluster of https://www.packet.com/cloud/servers/c1-xlarge/ 
+We setup a 4 node cluster of https://www.packet.com/cloud/servers/c1-xlarge/. They are names lat01-lat04
 
 ```
 PROC2 x Intel E5-2640 v3RAM128GB
@@ -46,15 +46,6 @@ Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cm
 Cost of hopping across the cluster.
 
 ```
-root@lat01:~# kubectl get nodes -o wide
-NAME    STATUS   ROLES    AGE   VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION      CONTAINER-RUNTIME
-lat01   Ready    master   24m   v1.14.1   147.75.88.133   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-lat02   Ready    <none>   22m   v1.14.1   147.75.201.83   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-lat03   Ready    <none>   22m   v1.14.1   147.75.201.53   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-lat04   Ready    <none>   22m   v1.14.1   147.75.201.51   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-root@lat01:~# mtr 147.75.201.83
-root@lat01:~# mtr 147.75.201.83^C
-root@lat01:~# man mtr
 root@lat01:~# mtr -r 147.75.201.83
 Start: 2019-04-30T17:43:52+0000
 HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
@@ -70,9 +61,7 @@ Start: 2019-04-30T17:44:49+0000
 HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
   1.|-- 147.75.88.132              0.0%    10   53.2  89.3  20.4 333.8 116.1
   2.|-- lat04                      0.0%    10    0.2   0.2   0.2   0.3   0.0
-
 ```
-
 
 # Single Node Kubernetes (i.e. localhost) with iptables
 
