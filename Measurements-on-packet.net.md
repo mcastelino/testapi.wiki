@@ -1,6 +1,6 @@
 # Test Setup
 
-We setup a 4 node cluster of https://www.packet.com/cloud/servers/c1-xlarge/. They are names lat01-lat04
+We setup a 4 node cluster of https://www.packet.com/cloud/servers/c1-xlarge/. They are named lat01-lat04
 
 ```
 PROC2 x Intel E5-2640 v3RAM128GB
