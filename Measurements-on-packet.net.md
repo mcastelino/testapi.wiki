@@ -43,7 +43,7 @@ Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cm
 # Network baseline
 
 
-Cost of hopping across the cluster.
+Cost of hopping across the cluster. **Total round trip cost hey -> lat02 -> lat03 -> lat04 and back is 0.6ms  (0.2 * 3)**
 
 ```
 root@lat01:~# mtr -r 147.75.201.83
@@ -65,7 +65,7 @@ HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
 
 # Single Node Kubernetes (i.e. localhost) with iptables
 
-Localhost the same type of node. Establishes the application level processing costs. 
+Localhost the same type of node. Establishes the application level processing costs. **Here we see that 99% in under 0.0013 secs**. 
 
 ```
 root@lat01:~# kubectl get po -o wide
@@ -224,7 +224,8 @@ Status code distribution:
 
 # Cluster Baseline
 
-The processes running across the cluster standalone. i.e. no iptable rules. Just normal packet routing.
+The processes running across the cluster standalone. i.e. no iptable rules. Just normal packet routing. **Here we see that 99% in under 0.0016 secs**. Which is not much worse than 0.0013s seen on a pure localhost setup.
+
 
 ```
 root@lat01:~# hey -c 1 -z 10s http://10.88.102.7:8888
@@ -274,6 +275,9 @@ Status code distribution:
 ```
 
 # Kubernetes End to End
+
+**When running with kubernetes and its associated networking cost the latency for 99% in under 0.0019 secs**, which is slightly higher than 0.0016 which was experienced without any of the additional networking costs.
+
 
 
 ```
