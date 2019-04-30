@@ -1,33 +1,11 @@
-# Network baseline
+# Test Setup
 
-Cost of hopping across the cluster.
+We setup a 4 node cluster of https://www.packet.com/cloud/servers/c1-xlarge/ 
 
 ```
-root@lat01:~# kubectl get nodes -o wide
-NAME    STATUS   ROLES    AGE   VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION      CONTAINER-RUNTIME
-lat01   Ready    master   24m   v1.14.1   147.75.88.133   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-lat02   Ready    <none>   22m   v1.14.1   147.75.201.83   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-lat03   Ready    <none>   22m   v1.14.1   147.75.201.53   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-lat04   Ready    <none>   22m   v1.14.1   147.75.201.51   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
-root@lat01:~# mtr 147.75.201.83
-root@lat01:~# mtr 147.75.201.83^C
-root@lat01:~# man mtr
-root@lat01:~# mtr -r 147.75.201.83
-Start: 2019-04-30T17:43:52+0000
-HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
-  1.|-- 147.75.88.132              0.0%    10   13.0  28.6   8.0  73.2  19.6
-  2.|-- lat02                      0.0%    10    0.2   0.2   0.1   0.2   0.0
-root@lat01:~# mtr -r 147.75.201.53
-Start: 2019-04-30T17:44:27+0000
-HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
-  1.|-- 147.75.88.132              0.0%    10   34.0  58.5   2.3 430.4 130.9
-  2.|-- lat03                      0.0%    10    0.2   0.2   0.1   0.2   0.0
-root@lat01:~# mtr -r 147.75.201.51
-Start: 2019-04-30T17:44:49+0000
-HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
-  1.|-- 147.75.88.132              0.0%    10   53.2  89.3  20.4 333.8 116.1
-  2.|-- lat04                      0.0%    10    0.2   0.2   0.2   0.3   0.0
-
+PROC2 x Intel E5-2640 v3RAM128GB
+DISK2 x 120GB SSD
+DISK1 x 2.4TB NVMENIC2 x 10Gbps Bonded Ports
 ```
 
 ```
@@ -59,6 +37,42 @@ NUMA node0 CPU(s):   0-7,16-23
 NUMA node1 CPU(s):   8-15,24-31
 Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb invpcid_single pti intel_ppin tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm xsaveopt cqm_llc cqm_occup_llc dtherm ida arat pln pts
 ```
+
+
+
+# Network baseline
+
+
+Cost of hopping across the cluster.
+
+```
+root@lat01:~# kubectl get nodes -o wide
+NAME    STATUS   ROLES    AGE   VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION      CONTAINER-RUNTIME
+lat01   Ready    master   24m   v1.14.1   147.75.88.133   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
+lat02   Ready    <none>   22m   v1.14.1   147.75.201.83   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
+lat03   Ready    <none>   22m   v1.14.1   147.75.201.53   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
+lat04   Ready    <none>   22m   v1.14.1   147.75.201.51   <none>        Ubuntu 18.04 LTS   4.15.0-20-generic   containerd://1.2.4
+root@lat01:~# mtr 147.75.201.83
+root@lat01:~# mtr 147.75.201.83^C
+root@lat01:~# man mtr
+root@lat01:~# mtr -r 147.75.201.83
+Start: 2019-04-30T17:43:52+0000
+HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 147.75.88.132              0.0%    10   13.0  28.6   8.0  73.2  19.6
+  2.|-- lat02                      0.0%    10    0.2   0.2   0.1   0.2   0.0
+root@lat01:~# mtr -r 147.75.201.53
+Start: 2019-04-30T17:44:27+0000
+HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 147.75.88.132              0.0%    10   34.0  58.5   2.3 430.4 130.9
+  2.|-- lat03                      0.0%    10    0.2   0.2   0.1   0.2   0.0
+root@lat01:~# mtr -r 147.75.201.51
+Start: 2019-04-30T17:44:49+0000
+HOST: lat01                       Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 147.75.88.132              0.0%    10   53.2  89.3  20.4 333.8 116.1
+  2.|-- lat04                      0.0%    10    0.2   0.2   0.2   0.3   0.0
+
+```
+
 
 # Single Node Kubernetes (i.e. localhost) with iptables
 
