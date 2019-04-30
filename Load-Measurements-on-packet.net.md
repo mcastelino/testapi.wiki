@@ -66,3 +66,60 @@ Details (average, fastest, slowest):
 Status code distribution:
   [200] 311 responses
 ```
+
+# Prime Computation Workload
+
+Here there is a difference of 3.5ms between the 10th and 99th percentile. The best case being 3 * 5 + 1.9 which is 16.9ms. However this could be the difference in the prime computation itself.
+
+```
+  10% in 0.0170 secs
+  99% in 0.0205 secs
+```
+
+
+```
+root@lat01:~# hey -c 1 -z 10s http://10.107.118.13:8888/prime
+
+Summary:
+  Total:        10.0058 secs
+  Slowest:      0.0906 secs
+  Fastest:      0.0153 secs
+  Average:      0.0184 secs
+  Requests/sec: 54.3686
+
+  Total data:   29920 bytes
+  Size/request: 55 bytes
+
+Response time histogram:
+  0.015 [1]     |
+  0.023 [540]   |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.030 [1]     |
+  0.038 [0]     |
+  0.045 [0]     |
+  0.053 [0]     |
+  0.061 [0]     |
+  0.068 [0]     |
+  0.076 [0]     |
+  0.083 [0]     |
+  0.091 [2]     |
+
+
+Latency distribution:
+  10% in 0.0170 secs
+  25% in 0.0176 secs
+  50% in 0.0181 secs
+  75% in 0.0188 secs
+  90% in 0.0192 secs
+  95% in 0.0194 secs
+  99% in 0.0205 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:   0.0000 secs, 0.0153 secs, 0.0906 secs
+  DNS-lookup:   0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:    0.0000 secs, 0.0000 secs, 0.0001 secs
+  resp wait:    0.0183 secs, 0.0152 secs, 0.0905 secs
+  resp read:    0.0001 secs, 0.0000 secs, 0.0001 secs
+
+Status code distribution:
+  [200] 544 responses
+```
