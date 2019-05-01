@@ -13,9 +13,6 @@ root                  ClusterIP   10.102.142.16    <none>        8888/TCP,8887/T
 testapi-prom          ClusterIP   10.108.229.52    <none>        9090/TCP            4h46m
 zipkin                ClusterIP   10.105.60.138    <none>        9411/TCP            4h46m
 ```
-```
-root@lat01:~# hey -c 1 -z 10s http://10.102.142.16:8888/; curl 10.102.142.16:8888/load; hey -c 1 -z 10s http://10.102.142.16:8888/; curl 10.102.142.16:8888/load-status
-```
 
 # http forwarding
 
@@ -24,6 +21,10 @@ root@lat01:~# hey -c 1 -z 10s http://10.102.142.16:8888/; curl 10.102.142.16:888
 ```
   10% in 0.0015 secs
   99% in 0.0019 secs
+```
+
+```
+root@lat01:~# hey -c 1 -z 10s http://10.102.142.16:8888/; curl 10.102.142.16:8888/load; hey -c 1 -z 10s http://10.102.142.16:8888/; curl 10.102.142.16:8888/load-status
 ```
 
 ```
